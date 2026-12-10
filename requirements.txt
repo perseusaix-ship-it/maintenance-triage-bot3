@@ -1,0 +1,6 @@
+fastapi==0.115.0
+uvicorn==0.30.0
+python-multipart==0.0.18
+# No other dependencies. app/safety.py, app/store.py and app/ai.py
+# use the Python standard library only. No paid SDKs.
+# python-multipart is required by FastAPI for HTML form posts (/intake).

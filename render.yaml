@@ -1,0 +1,22 @@
+# Bot 3 — Maintenance Triage, live on Render, free only.
+# Render free: no card. 750 hours a month. 512 MB RAM. Sleeps after 15 min idle.
+# First request after sleep takes about 30-60 seconds to wake up. That is normal on free.
+# Data in data/ is NOT kept on Render. Tickets are lost when the service restarts or redeploys.
+# Do NOT put a real key in this file. Set GEMINI_API_KEY in the Render dashboard only.
+services:
+  - type: web
+    name: bot3-maintenance-triage
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: GEMINI_MODEL
+        value: gemini-3.1-flash-lite
+      - key: BOT3_AI_DAILY_CAP
+        value: "20"
+      - key: GEMINI_API_KEY
+        sync: false
