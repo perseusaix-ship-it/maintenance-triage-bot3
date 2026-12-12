@@ -19,7 +19,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 
 from . import ai, safety, store
 
-app = FastAPI(title="Bot 3 — Maintenance Triage (free scaffold)")
+app = FastAPI(title="Asset Care — PerseusAix System")
 
 # Estimated cost is supplied by the manager for the cap gate in this
 # demo. In a real pilot it would come from a vendor quote / price list,
@@ -31,9 +31,10 @@ def _page(title: str, body: str) -> str:
     return f"""<!doctype html><html><head><meta charset="utf-8">
 <title>{title}</title></head><body style="font-family:sans-serif;max-width:720px;margin:2em auto">
 <h1>{title}</h1>{body}
+<p><strong>Start a pilot:</strong> $1,000 flat for 30 days. If it does not save $3,000, the $1,000 is refunded in full. $0/month to run. <a href="https://buy.stripe.com/9B67sE7wJaIZ2zz4ivdnW00">Start the $1,000 pilot</a></p>
 <p><a href="/">New ticket</a> | <a href="/tickets">All tickets</a></p>
 <p><small>Free scaffold. Local only. Emergencies go to a human, never to AI.
-AI: {'ON (free-tier key set)' if ai.is_enabled() else 'OFF (manual mode — no key set)'}.
+{'AI triage on (free tier).' if ai.is_enabled() else 'Manual mode in this demo — a human reviews every ticket.'}
 AI calls today: {ai.calls_today()} / {ai.DEFAULT_DAILY_CAP}.</small></p>
 </body></html>"""
 
@@ -41,7 +42,7 @@ AI calls today: {ai.calls_today()} / {ai.DEFAULT_DAILY_CAP}.</small></p>
 @app.get("/", response_class=HTMLResponse)
 def home():
     return _page(
-        "Maintenance Triage — New Ticket",
+        "Asset Care — New Ticket",
         """<form method="post" action="/intake">
 <p>Tenant name<br><input name="tenant_name" required></p>
 <p>Unit<br><input name="unit" required></p>
